@@ -100,7 +100,7 @@ jobs:
         with:
           platform: android
           flutter-version: '3.41.0'
-          args: --artifact=apk
+          args: --artifact=apk -- --no-tree-shake-icons
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 

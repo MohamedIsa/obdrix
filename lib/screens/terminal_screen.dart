@@ -143,7 +143,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
                           child: Row(
                             children: [
                               Icon(
-                                Icons.info_outline_rounded,
+                                Icons.bluetooth_disabled_rounded,
                                 size: 18,
                                 color: colors.onSurfaceVariant,
                               ),
@@ -255,13 +255,12 @@ class _TerminalScreenState extends State<TerminalScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  FilledButton.icon(
+                  FilledButton(
                     onPressed: !controller.isConnected ||
                             controller.isSendingConsoleCommand
                         ? null
                         : () => _sendConsoleCommand(),
-                    icon: const Icon(Icons.send_rounded, size: 18),
-                    label: Text(l10n.sendButton),
+                    child: Text(l10n.sendButton),
                   ),
                 ],
               ),

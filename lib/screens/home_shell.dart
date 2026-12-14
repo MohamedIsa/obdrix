@@ -229,7 +229,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 label: l10n.navDiagnostics,
               ),
               NavigationDestination(
-                icon: const Icon(Icons.terminal_outlined),
+                icon: const Icon(Icons.terminal_rounded),
                 selectedIcon: const Icon(Icons.terminal_rounded),
                 label: l10n.navTerminal,
               ),
