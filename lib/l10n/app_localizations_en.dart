@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDiagnostics => 'Diagnostics';
 
   @override
+  String get navTerminal => 'Terminal';
+
+  @override
   String get statusDemoActive => 'Demo Active';
 
   @override
@@ -132,6 +135,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rawAtConsoleSubtitle =>
       'Send manual ELM327 commands (CR-terminated)';
+
+  @override
+  String get terminalConnectPrompt =>
+      'Connect to an ELM327 adapter or enable Demo Simulator Mode to send manual AT and OBD-II commands.';
 
   @override
   String get consoleHint => 'e.g. ATI, ATRV, 010C';

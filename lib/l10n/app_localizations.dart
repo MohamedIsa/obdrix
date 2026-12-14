@@ -122,6 +122,12 @@ abstract class AppLocalizations {
   /// **'Diagnostics'**
   String get navDiagnostics;
 
+  /// No description provided for @navTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Terminal'**
+  String get navTerminal;
+
   /// No description provided for @statusDemoActive.
   ///
   /// In en, this message translates to:
@@ -337,6 +343,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send manual ELM327 commands (CR-terminated)'**
   String get rawAtConsoleSubtitle;
+
+  /// No description provided for @terminalConnectPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to an ELM327 adapter or enable Demo Simulator Mode to send manual AT and OBD-II commands.'**
+  String get terminalConnectPrompt;
 
   /// No description provided for @consoleHint.
   ///

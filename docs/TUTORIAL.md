@@ -85,4 +85,4 @@ Tapping **Clear Fault Codes** asks for confirmation before sending Mode `04`, wh
 
 - **`OBDII` doesn't appear in the list:** Pair it in Android's system Bluetooth settings first, then tap the refresh icon in **Paired Classic Bluetooth Devices**.
 - **`UNABLE TO CONNECT` or `BUS INIT: ...ERROR`:** Ensure the vehicle ignition key is turned **ON** (not just accessory radio mode), then try **CAN 500k** (`ATSP6`) or **KWP Fast** (`ATSP4`).
-- **Testing raw adapter communication:** Open the collapsible **Raw AT Console** on the **Connect** tab and tap **`ATI`** (should reply `ELM327 v1.5`) or **`ATRV`** (returns battery voltage).
+- **Testing raw adapter communication:** Open the **Terminal** tab and tap **`ATI`** (should reply `ELM327 v1.5`) or **`ATRV`** (returns battery voltage).

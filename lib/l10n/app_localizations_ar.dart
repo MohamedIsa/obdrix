@@ -21,6 +21,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navDiagnostics => 'الأعطال';
 
   @override
+  String get navTerminal => 'الطرفية';
+
+  @override
   String get statusDemoActive => 'المحاكاة نشطة';
 
   @override
@@ -131,6 +134,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rawAtConsoleSubtitle => 'إرسال أوامر ELM327 يدويًا (منتهية بـ CR)';
+
+  @override
+  String get terminalConnectPrompt =>
+      'اتصل بمحوّل ELM327 أو فعّل وضع المحاكي التجريبي لإرسال أوامر AT وOBD-II يدويًا.';
 
   @override
   String get consoleHint => 'مثال: ATI, ATRV, 010C';

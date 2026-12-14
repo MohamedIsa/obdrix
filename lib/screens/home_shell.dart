@@ -5,6 +5,7 @@ import '../state/obd_controller.dart';
 import 'connect_screen.dart';
 import 'dashboard_screen.dart';
 import 'diagnostics_screen.dart';
+import 'terminal_screen.dart';
 import 'tutorial_screen.dart';
 
 /// Top-level navigation shell coordinating the Connect, Live Dashboard, and
@@ -194,6 +195,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 controller: controller,
                 onNavigateToConnect: () => _selectTab(0),
               ),
+              TerminalScreen(
+                controller: controller,
+                onNavigateToConnect: () => _selectTab(0),
+              ),
             ],
           ),
           bottomNavigationBar: NavigationBar(
@@ -222,6 +227,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   child: const Icon(Icons.warning_amber_rounded),
                 ),
                 label: l10n.navDiagnostics,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.terminal_outlined),
+                selectedIcon: const Icon(Icons.terminal_rounded),
+                label: l10n.navTerminal,
               ),
             ],
           ),

@@ -4,6 +4,7 @@
   "navConnect": "الاتصال",
   "navDashboard": "لوحة القيادة",
   "navDiagnostics": "الأعطال",
+  "navTerminal": "الطرفية",
   "statusDemoActive": "المحاكاة نشطة",
   "statusOffline": "غير متصل",
   "statusConnected": "متصل",
@@ -45,6 +46,7 @@
 
   "rawAtConsole": "وحدة أوامر AT المباشرة",
   "rawAtConsoleSubtitle": "إرسال أوامر ELM327 يدويًا (منتهية بـ CR)",
+  "terminalConnectPrompt": "اتصل بمحوّل ELM327 أو فعّل وضع المحاكي التجريبي لإرسال أوامر AT وOBD-II يدويًا.",
   "consoleHint": "مثال: ATI, ATRV, 010C",
   "sendButton": "إرسال",
   "clearConsoleTooltip": "مسح السجل",

@@ -7,6 +7,7 @@
   "navConnect": "Connect",
   "navDashboard": "Dashboard",
   "navDiagnostics": "Diagnostics",
+  "navTerminal": "Terminal",
   "statusDemoActive": "Demo Active",
   "statusOffline": "Offline",
   "statusConnected": "Connected",
@@ -48,6 +49,7 @@
 
   "rawAtConsole": "Raw AT Console",
   "rawAtConsoleSubtitle": "Send manual ELM327 commands (CR-terminated)",
+  "terminalConnectPrompt": "Connect to an ELM327 adapter or enable Demo Simulator Mode to send manual AT and OBD-II commands.",
   "consoleHint": "e.g. ATI, ATRV, 010C",
   "sendButton": "Send",
   "clearConsoleTooltip": "Clear console",

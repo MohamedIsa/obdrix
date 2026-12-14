@@ -210,6 +210,23 @@ void main() {
       expect(controller.isConnected, isTrue);
       expect(find.text('Engine RPM'), findsOneWidget);
 
+      // Navigate to the dedicated Terminal tab and send raw AT commands
+      await tester.tap(find.text('Terminal'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Raw AT Console'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ActionChip, 'ATI'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('> ATI'), findsOneWidget);
+      expect(find.text('ELM327 v1.5'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'ATRV');
+      await tester.tap(find.text('Send'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('> ATRV'), findsOneWidget);
+
       controller.dispose();
     });
   });

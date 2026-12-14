@@ -6,38 +6,14 @@ import '../models/obd_protocol.dart';
 import '../state/obd_controller.dart';
 
 /// Screen for pairing/connecting to an ELM327 Classic Bluetooth adapter,
-/// choosing the OBD-II protocol, toggling Demo Simulator Mode, and sending raw
-/// AT/OBD commands via a collapsible terminal console.
-class ConnectScreen extends StatefulWidget {
+/// choosing the OBD-II protocol, and toggling Demo Simulator Mode.
+class ConnectScreen extends StatelessWidget {
   const ConnectScreen({
     super.key,
     required this.controller,
   });
 
   final ObdController controller;
-
-  @override
-  State<ConnectScreen> createState() => _ConnectScreenState();
-}
-
-class _ConnectScreenState extends State<ConnectScreen> {
-  final TextEditingController _cmdController = TextEditingController();
-  bool _consoleExpanded = false;
-
-  @override
-  void dispose() {
-    _cmdController.dispose();
-    super.dispose();
-  }
-
-  void _sendConsoleCommand([String? preset]) {
-    final cmd = preset ?? _cmdController.text;
-    if (cmd.trim().isEmpty) return;
-    widget.controller.sendRawConsoleCommand(cmd);
-    if (preset == null) {
-      _cmdController.clear();
-    }
-  }
 
   String _protocolShortLabel(ObdProtocol protocol, AppLocalizations l10n) {
     switch (protocol) {
@@ -63,7 +39,6 @@ class _ConnectScreenState extends State<ConnectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final controller = widget.controller;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
@@ -334,164 +309,6 @@ class _ConnectScreenState extends State<ConnectScreen> {
                       ),
                   ],
                 ),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Collapsible Raw AT Console
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ExpansionTile(
-                initiallyExpanded: _consoleExpanded,
-                onExpansionChanged: (expanded) {
-                  setState(() => _consoleExpanded = expanded);
-                },
-                leading: Icon(
-                  Icons.terminal_rounded,
-                  color: colors.primary,
-                ),
-                title: Text(
-                  l10n.rawAtConsole,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                subtitle: Text(l10n.rawAtConsoleSubtitle),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Directionality(
-                          textDirection: TextDirection.ltr,
-                          child: Wrap(
-                            spacing: 8,
-                            runSpacing: 6,
-                            children: ['ATI', 'ATRV', '0100', 'ATDP', 'ATZ']
-                                .map(
-                                  (cmd) => ActionChip(
-                                    label: Text(
-                                      cmd,
-                                      style: const TextStyle(
-                                        fontFamily: 'monospace',
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    onPressed: controller.isConnected
-                                        ? () => _sendConsoleCommand(cmd)
-                                        : null,
-                                  ),
-                                )
-                                .toList(),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: _cmdController,
-                                textDirection: TextDirection.ltr,
-                                textCapitalization:
-                                    TextCapitalization.characters,
-                                style: const TextStyle(fontFamily: 'monospace'),
-                                decoration: InputDecoration(
-                                  hintText: l10n.consoleHint,
-                                  isDense: true,
-                                  border: const OutlineInputBorder(),
-                                ),
-                                onSubmitted: (_) => _sendConsoleCommand(),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            FilledButton(
-                              onPressed: controller.isSendingConsoleCommand
-                                  ? null
-                                  : () => _sendConsoleCommand(),
-                              child: Text(l10n.sendButton),
-                            ),
-                            if (controller.consoleHistory.isNotEmpty) ...[
-                              const SizedBox(width: 4),
-                              IconButton(
-                                tooltip: l10n.clearConsoleTooltip,
-                                onPressed: controller.clearConsole,
-                                icon: const Icon(Icons.delete_outline_rounded),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                          width: double.infinity,
-                          constraints: const BoxConstraints(
-                            minHeight: 110,
-                            maxHeight: 240,
-                          ),
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF070A0E),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color:
-                                  colors.outlineVariant.withValues(alpha: 0.4),
-                            ),
-                          ),
-                          child: controller.consoleHistory.isEmpty
-                              ? Center(
-                                  child: Text(
-                                    controller.isConnected
-                                        ? l10n.consoleReadyConnected
-                                        : l10n.consoleConnectPrompt,
-                                    textAlign: TextAlign.center,
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: colors.onSurfaceVariant,
-                                      fontFamily: 'monospace',
-                                    ),
-                                  ),
-                                )
-                              : Directionality(
-                                  textDirection: TextDirection.ltr,
-                                  child: ListView.separated(
-                                    shrinkWrap: true,
-                                    itemCount: controller.consoleHistory.length,
-                                    separatorBuilder: (_, _) =>
-                                        const SizedBox(height: 8),
-                                    itemBuilder: (context, index) {
-                                      final entry =
-                                          controller.consoleHistory[index];
-                                      return Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '> ${entry.command}',
-                                            style: TextStyle(
-                                              fontFamily: 'monospace',
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w700,
-                                              color: colors.primary,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 2),
-                                          Text(
-                                            entry.response,
-                                            style: TextStyle(
-                                              fontFamily: 'monospace',
-                                              fontSize: 12,
-                                              color: entry.isError
-                                                  ? colors.error
-                                                  : const Color(0xFF34D399),
-                                            ),
-                                          ),
-                                        ],
-                                      );
-                                    },
-                                  ),
-                                ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
               ),
             ),
           ],
