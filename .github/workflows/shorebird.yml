@@ -30,6 +30,11 @@ on:
           - stable
           - beta
           - staging
+      allow_asset_diffs:
+        description: 'Allow patch when tree-shaken assets differ (e.g. MaterialIcons subset)'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   verify:
@@ -155,5 +160,6 @@ jobs:
           platform: android
           release-version: ${{ inputs.release_version || 'latest' }}
           track: ${{ inputs.track || 'stable' }}
+          args: ${{ inputs.allow_asset_diffs && '--allow-asset-diffs' || '' }}
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
