@@ -99,6 +99,7 @@ jobs:
         uses: shorebirdtech/shorebird-release@v1
         with:
           platform: android
+          flutter-version: '3.41.0'
           args: --artifact=apk
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
