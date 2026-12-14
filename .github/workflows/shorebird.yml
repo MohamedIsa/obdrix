@@ -55,7 +55,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.jks
+            if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/release.jks; then
+              echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64. Re-encode your .jks file with 'base64 -w 0 release.jks' (or 'base64 -i release.jks | tr -d \"\\n\"' on macOS) and update the GitHub secret."
+              exit 1
+            fi
             cat <<EOF > android/key.properties
           storePassword=$KEYSTORE_PASSWORD
           keyPassword=$KEY_PASSWORD
@@ -105,7 +108,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.jks
+            if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/release.jks; then
+              echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64. Re-encode your .jks file with 'base64 -w 0 release.jks' (or 'base64 -i release.jks | tr -d \"\\n\"' on macOS) and update the GitHub secret."
+              exit 1
+            fi
             cat <<EOF > android/key.properties
           storePassword=$KEYSTORE_PASSWORD
           keyPassword=$KEY_PASSWORD
