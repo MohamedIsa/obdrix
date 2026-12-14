@@ -71,6 +71,6 @@ Release APKs and Shorebird patches must be signed with a consistent release keys
 
 ### 4. CI/CD Workflow Triggers (`.github/workflows/shorebird.yml`)
 
-- **`verify` (all pushes & PRs):** Runs `flutter pub get`, `flutter analyze`, and `flutter test`.
-- **`shorebird-release` (tags matching `v*.*.*`, e.g. `v1.0.0`):** Runs `shorebird release android --artifact=apk` using Temurin Java 17 and uploads the generated APK as a GitHub Actions artifact.
-- **`shorebird-patch` (pushes to `main`, excluding tags):** Runs `shorebird patch android --release-version=latest --track=stable` to push OTA Dart patches to installed devices.
+- **`verify` (pushes to `main`, `v*.*.*` tags, PRs, & manual runs):** Runs `flutter pub get`, `flutter analyze`, and `flutter test`.
+- **`shorebird-release` (manual **Run workflow** with `action: release`, or pushing a `v*.*.*` tag):** Runs `shorebird release android --artifact=apk` using Temurin Java 17 and uploads the generated APK as a GitHub Actions artifact.
+- **`shorebird-patch` (manual **Run workflow** with `action: patch`):** Runs `shorebird patch android` against the chosen `release_version` (`latest` by default) and `track` (`stable` by default) to push OTA Dart patches to installed devices.
