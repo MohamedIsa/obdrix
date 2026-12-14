@@ -38,14 +38,16 @@ flutter test
    ```
 3. Ensure `shorebird.yaml` is committed to Git and listed under `flutter.assets` in `pubspec.yaml`.
 
-### 2. Create a Shorebird Console API Key (`SHOREBIRD_TOKEN`)
+### 2. Create a Shorebird Service Account API Key (`SHOREBIRD_TOKEN`)
+
+`shorebird login:ci` has been replaced by Shorebird Console Service Account API keys:
 
 1. Open the [Shorebird Console](https://console.shorebird.dev/) and sign in.
-2. Navigate to **Account Settings → API Keys** (or run `shorebird login:ci` locally to generate a CI token).
-3. Create a new API key and copy the generated token.
+2. Open your organization's **Settings → Service Accounts** and click **Create service account** (e.g., `GitHub Actions`, with the **Developer** role).
+3. Under the service account's **API Keys** section, click **Create key**, choose a name and expiration, and copy the key immediately (it is shown only once).
 4. In your GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**:
    - **Name:** `SHOREBIRD_TOKEN`
-   - **Value:** `<your Shorebird CI token>`
+   - **Value:** `<your Shorebird service account API key>`
 
 ### 3. Configure Android Release Signing for CI Builds
 
