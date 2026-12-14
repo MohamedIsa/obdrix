@@ -1,4 +1,4 @@
-package com.example.obdrix
+package com.app.obdrix
 
 import io.flutter.embedding.android.FlutterActivity
 
